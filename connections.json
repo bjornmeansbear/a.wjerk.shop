@@ -200,7 +200,12 @@
       "drawdown",
       "Carbon",
       "CO2",
-      "The Carbon Cycle"
+      "The Carbon Cycle",
+      "A Book That Draws Down Carbon",
+      "One-Way Ink",
+      "Getting to Dark",
+      "The Threshold Book",
+      "A Carbon Sequestering Book: Notes"
     ]
   },
   "drawing-on-tempered-glass": {
@@ -212,7 +217,10 @@
     ]
   },
   "wjeather": {
-    "live": "https://wjeather.wjerk.shop/"
+    "live": "https://wjeather.wjerk.shop/",
+    "related": [
+      "Wjeather"
+    ]
   },
   "wjerk-software": {
     "links": [
@@ -261,6 +269,20 @@
         "text": "vinylCutter",
         "url": "https://github.com/bjornmeansbear/vinylCutter"
       }
+    ],
+    "related": [
+      "Wjerk Software",
+      "Wjord",
+      "Wjall",
+      "Wjunderkammer",
+      "Wjavelength",
+      "Wjaffle",
+      "OneThing",
+      "Oblique",
+      "Trady",
+      "vinylCutter",
+      "Wjerk Library",
+      "Bjook"
     ]
   }
 }
