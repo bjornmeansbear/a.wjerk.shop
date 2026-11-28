@@ -353,8 +353,7 @@ footer ul p { margin: 0; }
 }
 
 /* Elsewhere block: Live/Shop/Essay/Research links, stamped in at build time
-   by elsewhere.js from connections.json — see that file and CLAUDE.md's
-   Are.na section. Empty on most pages; nothing renders when a project has
+   by elsewhere.js from connections.json — see those two files. Empty on most pages; nothing renders when a project has
    no entries (the source token just becomes an empty string). */
 .caseStudyDetail .content .elsewhere {
   list-style: none;
