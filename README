@@ -24,7 +24,7 @@ Raw, hand-written HTML and CSS. No framework, no client-side JS, no webfonts. `S
 - `dither-images.sh` — batch-dithers the homepage tiles (`dither.js` over a list)
 - `new-case-study.sh` — `sh new-case-study.sh <slug> "<Title>" "<Description>" <image>` copies the template to a new page (never overwrites)
 - `lib.js` + `package.json` — shared helpers for the Node scripts, and `"type": "module"` so they run as ES modules on any Node ≥ 20
-- `connections.json` + `elsewhere.js` — per-project “Elsewhere” links, stamped into `build/`; `arena-sync.js` (run by hand) refreshes `arena-cache.json`; `arena-inventory.js` (by hand) lists every Are.na channel.
+- `connections.json` + `elsewhere.js` — per-project “Elsewhere” links, stamped into `build/`; `arena-sync.js` (run by hand) refreshes `arena-cache.json`; `arena-inventory.js` (by hand) lists every Are.na channel. `arena-wjall-links.js` (by hand) adds a "Watch this channel as a slideshow" link to [Wjall](https://wjall.wjerk.shop) at the end of each of your public or closed channels' descriptions on Are.na (10+ blocks; `--remove` takes them out). Re-run it after making new channels. Case studies get the same slideshow link next to each Are.na link.
 - `_headers` — Cloudflare Pages response headers (cache control per asset type)
 
 ## Previewing locally

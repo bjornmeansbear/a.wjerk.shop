@@ -50,7 +50,13 @@ function renderArenaRow(entry) {
   const label = ROLE_LABEL[entry.role] ?? 'Research';
   const url = `https://www.are.na/${ARENA_OWNER}/${entry.slug}`;
   const note = entry.note ? ` (${escapeHtml(entry.note)})` : '';
-  return `<li><span class="elsewhereLabel">${label}</span> <a href="${url}">${cached.blocks} blocks on Are.na</a>${note}</li>`;
+  // Wjall plays a channel as a slideshow. It reads Are.na as a guest, so it
+  // can only open channels anyone can see (public or closed).
+  const visible = cached.visibility === 'public' || cached.visibility === 'closed';
+  const show = visible
+    ? ` · <a href="https://wjall.wjerk.shop/play?channel=${encodeURIComponent(entry.slug)}">watch as a slideshow</a>`
+    : '';
+  return `<li><span class="elsewhereLabel">${label}</span> <a href="${url}">${cached.blocks} blocks on Are.na</a>${show}${note}</li>`;
 }
 
 function renderRows(entry) {
