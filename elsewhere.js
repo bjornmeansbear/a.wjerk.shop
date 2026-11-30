@@ -54,7 +54,7 @@ function renderArenaRow(entry) {
   // can only open channels anyone can see (public or closed).
   const visible = cached.visibility === 'public' || cached.visibility === 'closed';
   const show = visible
-    ? ` · <a href="https://wjall.wjerk.shop/play?channel=${encodeURIComponent(entry.slug)}">watch as a slideshow</a>`
+    ? ` · <a href="https://wjall.wjerk.shop/play?channel=${encodeURIComponent(entry.slug)}&amp;advance=timer&amp;seconds=4&amp;pair=0">watch as a slideshow</a>`
     : '';
   return `<li><span class="elsewhereLabel">${label}</span> <a href="${url}">${cached.blocks} blocks on Are.na</a>${show}${note}</li>`;
 }

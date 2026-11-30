@@ -9,8 +9,9 @@
  * ones), with at least MIN blocks (10 unless you pass --min).
  *
  * The link goes on its own line at the end of the description. Whatever you
- * wrote stays as it is. A channel that already has the link is skipped, so
- * running this again only touches channels that are new since last time.
+ * wrote stays as it is. A channel that already has the current link is
+ * skipped, and one with an older form of it (no autoplay) gets it replaced, so
+ * running this again only touches channels that are new or out of date.
  *
  * Usage (run by hand, like arena-sync.js; never from build.sh):
  *   node arena-wjall-links.js                  dry run: list what would change
@@ -30,8 +31,10 @@ const REMOVE = process.argv.includes('--remove');
 const minArg = process.argv.indexOf('--min');
 const MIN = minArg > -1 ? Number(process.argv[minArg + 1]) : 10;
 
-const link = (slug) => `[Watch this channel as a slideshow](https://wjall.wjerk.shop/play?channel=${slug})`;
-// Matches the line this script adds, with whatever slug, for --remove.
+// Plays on its own: a new slide every 4 seconds, one at a time (pair=0).
+const link = (slug) => `[Watch this channel as a slideshow](https://wjall.wjerk.shop/play?channel=${slug}&advance=timer&seconds=4&pair=0)`;
+// Matches the line this script adds, old or current form, for --remove and
+// for updating an old link to the current one.
 const LINE = /\n*\[Watch this channel as a slideshow\]\(https:\/\/wjall\.wjerk\.shop\/play\?channel=[^)]+\)\s*$/;
 
 const headers = {
@@ -75,11 +78,16 @@ for (const c of channels) {
   const mine = c.owner?.type === 'User' && c.owner?.slug === ME;
   const visible = c.visibility === 'public' || c.visibility === 'closed';
   const big = (c.counts?.contents ?? 0) >= MIN;
-  if (!mine || !visible || !big || has) continue;
+  if (!mine || !visible || !big) continue;
+  if (has) {
+    const fresh = `${desc.replace(LINE, '').trimEnd()}\n\n${link(c.slug)}`.trimStart();
+    if (fresh !== desc) todo.push({ c, next: fresh });
+    continue;
+  }
   todo.push({ c, next: (desc.trimEnd() ? `${desc.trimEnd()}\n\n` : '') + link(c.slug) });
 }
 
-console.log(`${channels.length} channels. ${REMOVE ? 'Links to take out' : `To link (yours, public or closed, ${MIN}+ blocks)`}: ${todo.length}`);
+console.log(`${channels.length} channels. ${REMOVE ? 'Links to take out' : `To link or update (yours, public or closed, ${MIN}+ blocks)`}: ${todo.length}`);
 for (const { c } of todo) console.log(`  ${String(c.counts?.contents ?? 0).padStart(4)}  ${c.visibility.padEnd(6)}  ${c.slug}`);
 
 if (!APPLY) {
